@@ -13,6 +13,7 @@ import {
   useDisclosure,
   useToast,
   Text,
+  Link,
 } from "@chakra-ui/react";
 import { useCallback, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -80,7 +81,11 @@ export const ArrangeShipmentButton = ({
               <Text>Are you sure? You can&apos;t undo this action afterwards.</Text>
               <Text mt='10px'>
                 This will book a shipment through Diamond&apos;s DHL account, do not proceed if
-                you&apos;re shipping internationally or with other couriers.
+                you&apos;re shipping from a country not in{" "}
+                <Link href='https://www.diamond.ac.uk/Users/Policy-Documents/Policies/Financial-Support---Expenses-Procedure-for-Diamond-Users.html'>
+                  Diamond&apos;s list of approved countries (see section 8)
+                </Link>{" "}
+                or you're shipping with your own courier
               </Text>
             </AlertDialogBody>
             <AlertDialogFooter>
