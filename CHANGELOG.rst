@@ -3,6 +3,14 @@ Changelog
 ==========
 
 +++++++++
+v1.4.1 (10/12/2026)
++++++++++
+
+**Fixed**
+
+- Update international shipments message
+
++++++++++
 v1.4.0 (16/11/2026)
 +++++++++
 
