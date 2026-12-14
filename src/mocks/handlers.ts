@@ -50,6 +50,8 @@ export const handlers = [
     HttpResponse.json({ id: 123, data: { name: "Test" } }, { status: 201 }),
   ),
 
+  http.get("http://localhost/api/shipments/:shipmentId/tracking-history", () => HttpResponse.json([{description: "Arrived at Leeds", timestamp: "2026-01-01"}])),
+
   http.get(
     "http://localhost/api/proposals/:proposalReference/sessions/:visitNumber/shipments",
     () => HttpResponse.json({ items: [defaultData], total: 2 }),

@@ -35,11 +35,28 @@ const getShipments = async (proposalId: string, visitNumber: string) => {
   return null;
 };
 
+const getExternalTrackingHistory = async (shipmentId: number) => {
+  const res = await serverFetch(`/shipments/${shipmentId}/tracking-history`);
+
+  if (res && res.status === 200) {
+    const history = (await res.json()) as components["schemas"]["ShipmentHistory"][];
+    return history.map((item) => ({
+      dewarId: 0,
+      dewarStatus: item.description,
+      storageLocation: "",
+      arrivalDate: item.timestamp,
+    }));
+  }
+
+  return null;
+};
+
 const SessionOverview = async (props: { params: Promise<SessionParams> }) => {
   const params = await props.params;
   const data = await getShipments(params.proposalId, params.visitNumber);
 
   let tlc: components["schemas"]["TopLevelContainerOut"] | null = null;
+  let extTrackingHistory: components["schemas"]["TopLevelContainerOut"]["history"] | null = null;
 
   if (data && data.length > 0) {
     const resTlc = await serverFetch(`/shipments/${data[data.length - 1].id}/topLevelContainers`);
@@ -51,6 +68,8 @@ const SessionOverview = async (props: { params: Promise<SessionParams> }) => {
         tlc = jsonResTlc.items[0];
       }
     }
+
+    extTrackingHistory = await getExternalTrackingHistory(data[0].id);
   }
 
   return (
@@ -140,7 +159,8 @@ const SessionOverview = async (props: { params: Promise<SessionParams> }) => {
                 <Heading size='md'>
                   Internal Tracking History ({tlc?.code ?? "Unknown"}, {data[data.length - 1].name})
                 </Heading>
-                <TrackingHistory height="100%" history={tlc?.history} />
+                <TrackingHistory height='100%' history={tlc?.history} />
+                <TrackingHistory height='100%' history={extTrackingHistory} />
               </VStack>
             )}
           </HStack>
