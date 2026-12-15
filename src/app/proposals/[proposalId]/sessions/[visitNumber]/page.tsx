@@ -93,14 +93,14 @@ const SessionOverview = async (props: { params: Promise<SessionParams> }) => {
               View existing sample collections for this session, or add new sample collections.
             </Text>{" "}
           </VStack>
-          <HStack alignItems='start'>
-            <VStack alignItems='start'>
+          <HStack alignItems='start' flexWrap='wrap' w='100%'>
+            <VStack alignItems='start' flex='2 1 300px' minW={0}>
               {data.length > 0 ? (
                 <>
                   <Heading mt='3' size='lg' color='grey.700'>
                     Select Existing Sample Collection
                   </Heading>
-                  <Grid templateColumns='repeat(5,1fr)' gap='4px' w='100%'>
+                  <Grid templateColumns='repeat(5, minmax(0, 1fr))' gap='4px' w='100%'>
                     {data.map((shipment, i) => (
                       <Link href={`${params.visitNumber}/shipments/${shipment.id}`} key={i}>
                         <Stat
@@ -113,7 +113,7 @@ const SessionOverview = async (props: { params: Promise<SessionParams> }) => {
                           p={2}
                           border='1px solid grey'
                           borderRadius={5}
-                          w='100%'
+                          minW="200px"
                           cursor='pointer'
                         >
                           <StatLabel>
@@ -155,12 +155,15 @@ const SessionOverview = async (props: { params: Promise<SessionParams> }) => {
               />
             </VStack>
             {data?.length && tlc && (
-              <VStack w='33%'>
+              <VStack flex='1 1 150px' minW='150px'>
                 <Heading size='md'>
                   Internal Tracking History ({tlc?.code ?? "Unknown"}, {data[data.length - 1].name})
                 </Heading>
-                <TrackingHistory height='100%' history={tlc?.history} />
-                <TrackingHistory height='100%' history={extTrackingHistory} />
+                <TrackingHistory height='25vh' history={tlc?.history} />
+                <Heading size='md'>
+                  External Tracking History ({data[data.length - 1].name})
+                </Heading>
+                <TrackingHistory height='25vh' history={extTrackingHistory} />
               </VStack>
             )}
           </HStack>

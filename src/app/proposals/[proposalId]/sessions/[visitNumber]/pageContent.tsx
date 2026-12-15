@@ -74,7 +74,6 @@ export const ShipmentCreationForm = ({ proposalId, visitNumber }: SessionParams)
         style={{
           display: "flex",
           flexDirection: "column",
-          width: "40em",
           flex: "1 0 auto",
         }}
       >
