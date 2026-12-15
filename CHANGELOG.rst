@@ -3,6 +3,14 @@ Changelog
 ==========
 
 +++++++++
+v1.5.0 (15/12/2026)
++++++++++
+
+**Added**
+
+- Display tracking history in shipment list
+
++++++++++
 v1.4.1 (10/12/2026)
 +++++++++
 
