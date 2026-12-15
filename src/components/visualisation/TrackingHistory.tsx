@@ -22,9 +22,9 @@ export const TrackingHistory = ({ history, height = "20em" }: TrackingHistoryPro
   return (
     <Box w='100%' overflowY='scroll' h={height} p='1em'>
       {history && history.length > 0 ? (
-        <Stepper index={0} orientation='vertical' maxH='400px' gap='0' size='sm'>
+        <Stepper index={0} orientation='vertical' gap='0' size='sm' w='100%'>
           {history.map((item, index) => (
-            <Step key={index}>
+            <Step key={index} style={{ width: "100%" }}>
               <StepIndicator
                 sx={{
                   "[data-status=active] &": {
@@ -41,9 +41,9 @@ export const TrackingHistory = ({ history, height = "20em" }: TrackingHistoryPro
                 <StepStatus />
               </StepIndicator>
 
-              <Box flexShrink='0'>
-                <StepTitle>{item.dewarStatus}</StepTitle>
-                <StepDescription>
+              <Box flex='1' minW={0}>
+                <StepTitle sx={{ overflowWrap: "anywhere" }}>{item.dewarStatus}</StepTitle>
+                <StepDescription sx={{ overflowWrap: "anywhere" }}>
                   {item.storageLocation}
                   {item.storageLocation ? " - " : ""}
                   {formatDate(item.arrivalDate || "")}

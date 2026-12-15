@@ -1026,6 +1026,10 @@ export interface components {
       /** Samplecapacity */
       sampleCapacity: number;
     };
+    ShipmentHistory: {
+      description: string;
+      timestamp: string;
+    };
     /** @enum {string} */
     SessionTypeName: "TEM" | "Aquilos" | "CLEM" | "Talos" | "SXT" | "CryoSIM";
     /** ShipmentChildren */

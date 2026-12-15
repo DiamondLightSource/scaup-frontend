@@ -20,6 +20,24 @@ describe("Proposal Page Content", () => {
     expect(screen.getByText("Session Unavailable")).toBeInTheDocument();
   });
 
+  it("should display tracking history if available", async () => {
+    render(await ProposalOverview(baseSessionParams));
+
+    expect(screen.getByText("Arrived at Leeds")).toBeInTheDocument();
+  });
+
+  it("should display message if tracking history is not available", async () => {
+    server.use(
+      http.get("http://localhost/api/shipments/:shipmentId/tracking-history", () =>
+        HttpResponse.json({}, { status: 404 }),
+      ),
+    );
+
+    render(await ProposalOverview(baseSessionParams));
+
+    expect(screen.getByText("No history found for this dewar")).toBeInTheDocument();
+  });
+
   it("should display message if there are no sample collections in this session", async () => {
     server.use(
       http.get(
